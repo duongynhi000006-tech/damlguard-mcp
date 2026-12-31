@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DamlGuard-MCP v1.0.0 -- Canton Privacy, Alpend &amp; Daml Security Verifier</title>
+  <style>
+    :root { --bg: #0a0f18; --panel: #121a28; --ink: #e8eef7; --muted: #9aa7bc; --gold: #e8c84a; --line: #233047; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 36px 20px 56px; }
+    .hero { border-bottom: 2px solid var(--gold); padding-bottom: 20px; margin-bottom: 26px; }
+    h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+    .sub { color: var(--gold); font-weight: 600; margin: 0 0 10px; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 22px 0; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+    .card h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--gold); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    code { background: #192438; color: #f5df86; padding: 2px 6px; border-radius: 4px; font-size: 0.88em; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul { padding-left: 20px; color: var(--muted); }
+    footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>DamlGuard-MCP v1.0.0</h1>
+      <p class="sub">Offline Canton Privacy Projection, Alpend Credit &amp; ONE Settlement Invariant, and Daml Security Verifier</p>
+      <p class="meta">MIT License &middot; 0 Runtime Dependencies &middot; 30 Rules (DAML-01..16, PRIV-01..06, ALP-01..08) &middot; 5 Stateless MCP Tools</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Canton Privacy (PRIV-01..06)</h2>
+        <p>Verifies <code>hint::1220&lt;sha256&gt;</code> PartyIds, signatory/observer view projection completeness, Alpend position confidentiality, mediator quorum, ledger time skew, and <code>0x00</code>/<code>0x01</code> Merkle custody.</p>
+      </article>
+      <article class="card">
+        <h2>Alpend &amp; ONE (ALP-01..08)</h2>
+        <p>Exact <code>BigInt</code> Daml <code>Numeric 10</code> (<code>10^10</code>) conservation, health-factor solvency, liquidation bonus/close-factor bounds, utilization curves, oracle freshness, Decentralization Manager quorum, and <code>ONE</code> reserve parity.</p>
+      </article>
+      <article class="card">
+        <h2>Daml Auditor (DAML-01..16)</h2>
+        <p>Comment-stripped (<code>--</code>, <code>{- -}</code>) static analyzer with OASIS SARIF 2.1.0 output catching missing <code>ensure</code>, unilateral obligations, unbounded <code>nonconsuming choice</code>, precision truncation, and CIP-56 interface gaps.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Endpoints &amp; Artifacts</h2>
+      <ul>
+        <li>Health Status: <a href="/health"><code>GET /health</code></a></li>
+        <li>Stateless MCP JSON-RPC 2.0: <code>POST /mcp</code> (<code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>; 64 KiB cap)</li>
+        <li>1-Page Grant Proposal PDF: <a href="/DamlGuard_MCP_Palladium_Canton_20k_Proposal.pdf"><code>DamlGuard_MCP_Palladium_Canton_20k_Proposal.pdf</code></a></li>
+        <li>Source Repository: <a href="https://github.com/duongynhi000006-tech/damlguard-mcp"><code>github.com/duongynhi000006-tech/damlguard-mcp</code></a></li>
+      </ul>
+    </section>
+
+    <footer>
+      DamlGuard-MCP v1.0.0 &middot; Built by Nguyen Quang Huy (Vietnam) for Palladium Labs Canton Ecosystem Grants (Seed Tier: 200K CC / ~$20k equiv.) &middot; Zero telemetry &middot; Synthetic calibration fixtures only.
+    </footer>
+  </main>
+</body>
+</html>

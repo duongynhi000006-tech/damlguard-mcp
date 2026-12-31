@@ -1,0 +1,20 @@
+{
+  "name": "damlguard-mcp",
+  "version": "1.0.0",
+  "description": "Offline Canton Network Privacy Projection, Alpend Money Market & ONE Settlement Invariant, and Daml Smart-Contract Security Verifier (CLI + Stateless Cloudflare Pages MCP)",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "damlguard-mcp": "./bin/damlguard_cli.mjs"
+  },
+  "scripts": {
+    "test": "node tests/test_damlguard_suite.mjs",
+    "self-test": "node bin/damlguard_cli.mjs --self-test",
+    "verify-stage": "node bin/damlguard_cli.mjs --verify-stage",
+    "build-pdf": "node tools/build_proposal_pdf.mjs"
+  },
+  "dependencies": {}
+}

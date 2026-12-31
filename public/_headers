@@ -1,0 +1,26 @@
+# Cloudflare Pages HTTP Security Headers for DamlGuard-MCP v1.0.0
+# Strict hash-only comment syntax (no C-style comments).
+
+/*
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+/health
+  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  X-Content-Type-Options: nosniff
+
+/mcp
+  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  X-Content-Type-Options: nosniff
+
+/*.pdf
+  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+  Cache-Control: public, max-age=3600
+  X-Content-Type-Options: nosniff

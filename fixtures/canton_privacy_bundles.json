@@ -1,0 +1,115 @@
+{
+  "compliant": {
+    "synthetic_calibration_fixture": true,
+    "not_live_canton_mainnet_tx": true,
+    "purpose": "Deterministic offline calibration and regression testing for DamlGuard-MCP v1.0.0",
+    "name": "canton_privacy_compliant_alpend_credit_case",
+    "synchronizer_id": "global-sync::1220c8d7b815eaa26d850badac669db2360dfebbab328fb210f977757acf7a1d108a",
+    "act_as": [
+      "AlpendBorrower::1220ef2281d318f7e916ed5b39b2c47bc006dfb1446dbe04f439f345d4afd7356f31",
+      "AlpendPool::1220a28b898ecac8cc6d2d159427b72f2afa99e8f9d0b9ece54e5d3d948b7b05a851"
+    ],
+    "quorum_threshold": 2,
+    "ledger_effective_time_ms": 1735700100000,
+    "submission_time_ms": 1735700095000,
+    "deduplication_ttl_sec": 120,
+    "expected_merkle_root": "149ef9be62ac30ed51106f7c16d48933e5b208cf89c108637b1f0c182a435a39",
+    "confirmations": [
+      {
+        "participant_party": "CantonVal1::122038a900db225707fd5ffed3bbd2ea92b773386c46320a47fbe34c77db997dc26c",
+        "approved": true
+      },
+      {
+        "participant_party": "CantonVal2::122018a6d9a2c04c41040f8e784ef67d5dfed18ed69ea1327ae863f7b2db055d66aa",
+        "approved": true
+      }
+    ],
+    "views": [
+      {
+        "contract_id": "00a0233d5b988ba35aaa0371e828fd93ca59c8dbc38be0edf0fd1599eeb5b2a88a",
+        "action": "Create",
+        "signatories": [
+          "AlpendBorrower::1220ef2281d318f7e916ed5b39b2c47bc006dfb1446dbe04f439f345d4afd7356f31",
+          "AlpendPool::1220a28b898ecac8cc6d2d159427b72f2afa99e8f9d0b9ece54e5d3d948b7b05a851"
+        ],
+        "observers": [
+          "AlpendLender::1220661573406a58e64678d196fd9817d2d87652c6ad409ea2b379d892fa93a53782"
+        ],
+        "informees": [
+          "AlpendBorrower::1220ef2281d318f7e916ed5b39b2c47bc006dfb1446dbe04f439f345d4afd7356f31",
+          "AlpendPool::1220a28b898ecac8cc6d2d159427b72f2afa99e8f9d0b9ece54e5d3d948b7b05a851",
+          "AlpendLender::1220661573406a58e64678d196fd9817d2d87652c6ad409ea2b379d892fa93a53782"
+        ],
+        "controllers": [
+          "AlpendBorrower::1220ef2281d318f7e916ed5b39b2c47bc006dfb1446dbe04f439f345d4afd7356f31"
+        ],
+        "contains_confidential_position": true,
+        "projected_to_non_informees": []
+      },
+      {
+        "contract_id": "00260a14dc0d707563a0683e597d145e6b19cc005457b08963b800658991627b38",
+        "action": "Exercise",
+        "signatories": [
+          "AlpendPool::1220a28b898ecac8cc6d2d159427b72f2afa99e8f9d0b9ece54e5d3d948b7b05a851"
+        ],
+        "observers": [
+          "AlpendBorrower::1220ef2281d318f7e916ed5b39b2c47bc006dfb1446dbe04f439f345d4afd7356f31"
+        ],
+        "informees": [
+          "AlpendPool::1220a28b898ecac8cc6d2d159427b72f2afa99e8f9d0b9ece54e5d3d948b7b05a851",
+          "AlpendBorrower::1220ef2281d318f7e916ed5b39b2c47bc006dfb1446dbe04f439f345d4afd7356f31"
+        ],
+        "controllers": [
+          "AlpendPool::1220a28b898ecac8cc6d2d159427b72f2afa99e8f9d0b9ece54e5d3d948b7b05a851"
+        ],
+        "contains_confidential_position": true,
+        "projected_to_non_informees": []
+      }
+    ]
+  },
+  "broken": {
+    "synthetic_calibration_fixture": true,
+    "not_live_canton_mainnet_tx": true,
+    "purpose": "Deterministic offline calibration and regression testing for DamlGuard-MCP v1.0.0",
+    "name": "canton_privacy_broken_all6_defects_case",
+    "synchronizer_id": "invalid-sync-id",
+    "act_as": [
+      "AlpendLender::1220661573406a58e64678d196fd9817d2d87652c6ad409ea2b379d892fa93a53782"
+    ],
+    "quorum_threshold": 1,
+    "ledger_effective_time_ms": 1735700200000,
+    "submission_time_ms": 1735700000000,
+    "deduplication_ttl_sec": 0,
+    "expected_merkle_root": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "confirmations": [
+      {
+        "participant_party": "bad-party",
+        "approved": true
+      }
+    ],
+    "views": [
+      {
+        "contract_id": "bad-cid",
+        "action": "Create",
+        "signatories": [
+          "AlpendBorrower::1220ef2281d318f7e916ed5b39b2c47bc006dfb1446dbe04f439f345d4afd7356f31",
+          "AlpendPool::1220a28b898ecac8cc6d2d159427b72f2afa99e8f9d0b9ece54e5d3d948b7b05a851"
+        ],
+        "observers": [
+          "AlpendLender::1220661573406a58e64678d196fd9817d2d87652c6ad409ea2b379d892fa93a53782"
+        ],
+        "informees": [
+          "AlpendBorrower::1220ef2281d318f7e916ed5b39b2c47bc006dfb1446dbe04f439f345d4afd7356f31",
+          "PublicObserver::122046e37a0f89b5e83d5177072bfe1ad1c21d679364b694e61bad89e4806ffcdf8e"
+        ],
+        "controllers": [
+          "AlpendPool::1220a28b898ecac8cc6d2d159427b72f2afa99e8f9d0b9ece54e5d3d948b7b05a851"
+        ],
+        "contains_confidential_position": true,
+        "projected_to_non_informees": [
+          "PublicObserver::122046e37a0f89b5e83d5177072bfe1ad1c21d679364b694e61bad89e4806ffcdf8e"
+        ]
+      }
+    ]
+  }
+}

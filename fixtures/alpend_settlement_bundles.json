@@ -1,0 +1,138 @@
+{
+  "compliant": {
+    "synthetic_calibration_fixture": true,
+    "not_live_canton_mainnet_tx": true,
+    "purpose": "Deterministic offline calibration and regression testing for DamlGuard-MCP v1.0.0",
+    "name": "alpend_one_synchronized_settlement_compliant_case",
+    "expected_merkle_root": "60696044446822b58ab97b8b8a7c291b246312e02c316269be4371973f80af8a",
+    "settlement_legs": [
+      {
+        "asset": "ONE",
+        "side": "debit",
+        "party": "AlpendLender::1220661573406a58e64678d196fd9817d2d87652c6ad409ea2b379d892fa93a53782",
+        "amount_n10": "100000.0000000000"
+      },
+      {
+        "asset": "ONE",
+        "side": "credit",
+        "party": "AlpendBorrower::1220ef2281d318f7e916ed5b39b2c47bc006dfb1446dbe04f439f345d4afd7356f31",
+        "amount_n10": "99900.0000000000"
+      },
+      {
+        "asset": "CC_COLLATERAL",
+        "side": "debit",
+        "party": "AlpendBorrower::1220ef2281d318f7e916ed5b39b2c47bc006dfb1446dbe04f439f345d4afd7356f31",
+        "amount_n10": "250000.0000000000"
+      },
+      {
+        "asset": "CC_COLLATERAL",
+        "side": "credit",
+        "party": "AlpendPool::1220a28b898ecac8cc6d2d159427b72f2afa99e8f9d0b9ece54e5d3d948b7b05a851",
+        "amount_n10": "250000.0000000000"
+      }
+    ],
+    "protocol_fees_by_asset": {
+      "ONE": "100.0000000000",
+      "CC_COLLATERAL": "0.0000000000"
+    },
+    "borrower_position": {
+      "collateral_value_usd_n10": "180000.0000000000",
+      "debt_value_usd_n10": "100000.0000000000",
+      "ltv_bps": 7500,
+      "liquidation_threshold_bps": 8250,
+      "is_liquidation_event": false
+    },
+    "liquidation_params": {
+      "close_factor_bps": 5000,
+      "liquidation_bonus_bps": 800
+    },
+    "pool_state": {
+      "total_supplied_n10": "5000000.0000000000",
+      "total_borrowed_n10": "3250000.0000000000",
+      "reserve_factor_bps": 1500,
+      "base_rate_bps": 200,
+      "slope1_bps": 600,
+      "slope2_bps": 4500,
+      "kink_utilization_bps": 8000
+    },
+    "oracle_attestation": {
+      "spot_price_usd_n10": "0.1005000000",
+      "twap_price_usd_n10": "0.1000000000",
+      "age_sec": 45,
+      "max_age_sec": 300,
+      "max_deviation_bps": 500
+    },
+    "decentralization_manager": {
+      "threshold": 2,
+      "validator_approvals": [
+        "CantonVal1::122038a900db225707fd5ffed3bbd2ea92b773386c46320a47fbe34c77db997dc26c",
+        "CantonVal2::122018a6d9a2c04c41040f8e784ef67d5dfed18ed69ea1327ae863f7b2db055d66aa"
+      ]
+    },
+    "one_settlement_rail": {
+      "reserves_usd_n10": "12500000.0000000000",
+      "total_one_supply_n10": "12450000.0000000000"
+    }
+  },
+  "broken": {
+    "synthetic_calibration_fixture": true,
+    "not_live_canton_mainnet_tx": true,
+    "purpose": "Deterministic offline calibration and regression testing for DamlGuard-MCP v1.0.0",
+    "name": "alpend_one_synchronized_settlement_broken_all8_case",
+    "expected_merkle_root": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "settlement_legs": [
+      {
+        "asset": "ONE",
+        "side": "debit",
+        "party": "AlpendLender::1220661573406a58e64678d196fd9817d2d87652c6ad409ea2b379d892fa93a53782",
+        "amount_n10": "100000.0000000000"
+      },
+      {
+        "asset": "ONE",
+        "side": "credit",
+        "party": "AlpendBorrower::1220ef2281d318f7e916ed5b39b2c47bc006dfb1446dbe04f439f345d4afd7356f31",
+        "amount_n10": "105000.0000000000"
+      }
+    ],
+    "protocol_fees_by_asset": {
+      "ONE": "100.0000000000"
+    },
+    "borrower_position": {
+      "collateral_value_usd_n10": "110000.0000000000",
+      "debt_value_usd_n10": "100000.0000000000",
+      "ltv_bps": 8500,
+      "liquidation_threshold_bps": 8000,
+      "is_liquidation_event": false
+    },
+    "liquidation_params": {
+      "close_factor_bps": 8000,
+      "liquidation_bonus_bps": 2500
+    },
+    "pool_state": {
+      "total_supplied_n10": "1000000.0000000000",
+      "total_borrowed_n10": "1200000.0000000000",
+      "reserve_factor_bps": 4500,
+      "base_rate_bps": 200,
+      "slope1_bps": 800,
+      "slope2_bps": 400,
+      "kink_utilization_bps": 8000
+    },
+    "oracle_attestation": {
+      "spot_price_usd_n10": "0.1400000000",
+      "twap_price_usd_n10": "0.1000000000",
+      "age_sec": 900,
+      "max_age_sec": 300,
+      "max_deviation_bps": 500
+    },
+    "decentralization_manager": {
+      "threshold": 1,
+      "validator_approvals": [
+        "CantonVal1::122038a900db225707fd5ffed3bbd2ea92b773386c46320a47fbe34c77db997dc26c"
+      ]
+    },
+    "one_settlement_rail": {
+      "reserves_usd_n10": "10000000.0000000000",
+      "total_one_supply_n10": "10500000.0000000000"
+    }
+  }
+}

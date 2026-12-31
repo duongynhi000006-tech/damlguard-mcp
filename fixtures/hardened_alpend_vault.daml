@@ -1,0 +1,53 @@
+-- Synthetic offline calibration fixture (not live Canton Network mainnet contract)
+module Alpend.HardenedVault where
+
+template AlpendOneTokenVault
+  with
+    pool : Party
+    borrower : Party
+    collateral : Decimal
+    debt : Decimal
+    rateBps : Decimal
+    threshold : Int
+    expiresAt : Time
+  where
+    signatory pool, borrower
+    observer pool
+    ensure collateral > 0.0 && debt >= 0.0 && threshold >= 2
+    key (pool, borrower) : (Party, Party)
+    maintainer key._1
+
+    interface instance OneAssetInterface for AlpendOneTokenVault where
+      view = OneAssetView with owner = borrower; amount = collateral
+
+    choice UpdateRateCurve : (ContractId AlpendOneTokenVault, ContractId AuditEvent)
+      with
+        newRateBps : Decimal
+        approvers : [Party]
+        items : [Decimal]
+      controller pool
+      do
+        assertMsg "Positive rate required" (newRateBps > 0.0)
+        assertMsg "Quorum not met" (length approvers >= threshold)
+        assertMsg "Bounded batch size" (length items <= 64)
+        let fee = (collateral * newRateBps) / 10000.0
+        _ <- mapA (\x -> pure (x + fee)) items
+        now <- getTime
+        assertMsg "Proposal expired" (now <= expiresAt)
+        v <- create this with rateBps = newRateBps
+        e <- create AuditEvent with pool; recordedAt = now
+        pure (v, e)
+
+    choice Liquidate : (ContractId AlpendOneTokenVault, ContractId SettlementReceipt)
+      with
+        healthFactor : Decimal
+        repayAmount : Decimal
+      controller pool
+      do
+        assertMsg "Positive repay required" (repayAmount > 0.0)
+        assertMsg "Position still solvent" (healthFactor < 1.0)
+        now <- getTime
+        assertMsg "Expired" (now <= expiresAt)
+        v <- create this with debt = debt - repayAmount
+        r <- create SettlementReceipt with pool; settledAt = now
+        pure (v, r)

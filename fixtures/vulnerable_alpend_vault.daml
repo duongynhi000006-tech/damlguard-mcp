@@ -1,0 +1,52 @@
+-- Synthetic offline calibration fixture (not live Canton Network mainnet contract)
+module Alpend.VulnerableVault where
+
+template AlpendOneTokenVault
+  with
+    pool : Party
+    borrower : Party
+    publicObserver : Party
+    amount : Decimal
+    collateral : Decimal
+    debt : Decimal
+    rateBps : Decimal
+    expiresAt : Time
+  where
+    signatory pool
+    observer publicObserver
+    key (pool, borrower) : (Party, Party)
+
+    nonconsuming choice MintOne : ContractId AlpendOneTokenVault
+      with
+        mintAmount : Decimal
+        approvers : [Party]
+        items : [Decimal]
+      controller pool
+      do
+        let hardAdmin = "Admin::1220aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        let oraclePrice = 1.0
+        let fallbackVal = fromOptional 0.0 None
+        let fee = (mintAmount / 10000.0) * rateBps
+        _ <- mapA (\x -> pure (x + fee + oraclePrice + fallbackVal)) items
+        create AlpendDebtObligation with pool; borrower; amount = mintAmount
+
+    choice UpdateRateCurve : ContractId AlpendOneTokenVault
+      with
+        newRateBps : Decimal
+      controller pool
+      do
+        create this with rateBps = newRateBps
+
+    choice Liquidate : ContractId AlpendOneTokenVault
+      with
+        seizeAmount : Decimal
+      controller pool
+      do
+        create this with collateral = collateral - seizeAmount
+
+    choice ExecuteSettlement : ContractId AlpendOneTokenVault
+      with
+        settleAmount : Decimal
+      controller pool
+      do
+        create this with amount = amount + settleAmount
